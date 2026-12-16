@@ -99,6 +99,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # リリース公開時は dispatch ジョブ（github-actions）がこの実行を起動するので、そのボットだけ許可する
+          allowed_bots: github-actions[bot]
           claude_args: --allowedTools "Read,Write"
           prompt: |
             リリース ${{ steps.latest.outputs.tag }} のリリースノートの日本語サマリーを作成してください。
